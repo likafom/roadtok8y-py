@@ -3,7 +3,7 @@ name: Build and Push Production Container
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   deploy:
