@@ -1,3 +1,4 @@
+
 name: Build and Push Production Container
 
 on:
@@ -45,13 +46,18 @@ jobs:
 
       - name: Ensure Docker and Docker Compose is installed on VM
         run: |
-          ssh $SSH_OPTS $REMOTE << EOF
+          ssh -i ~/.ssh/github_actions $SSH_OPTS $REMOTE << EOF
             if ! command -v docker &> /dev/null; then
               curl -fsSL https://get.docker.com -o get-docker.sh
               sudo sh get-docker.sh
               rm get-docker.sh
-              # install Docker Compose
+            fi
+
+            if ! docker compose version &> /dev/null; then
               sudo apt-get update
               sudo apt-get install -y docker-compose-plugin
             fi
+
+            docker --version
+            docker compose version
           EOF
